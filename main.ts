@@ -411,7 +411,7 @@ function solvePuzzle(p: Puzzle, budget: number): Int8Array {
 
 function main(): void {
   const ids = readdirSync(INPUT_DIR).filter((d) => existsSync(join(INPUT_DIR, d, "puzzle.txt"))).sort();
-  const totalBudget = 400_000;
+  const totalBudget = 500_000;
   let remaining = totalBudget;
   for (let ii = 0; ii < ids.length; ii++) {
     const id = ids[ii]!;
