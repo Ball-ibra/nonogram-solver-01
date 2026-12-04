@@ -418,7 +418,14 @@ function main(): void {
     const text = readFileSync(join(INPUT_DIR, id, "puzzle.txt"), "utf8");
     const puzzle = parsePuzzle(text);
     const share = Math.max(1, Math.floor(remaining / (ids.length - ii)));
-    const grid = solvePuzzle(puzzle, share);
+    // Large (60-70) puzzles do not solve even on a 100k+ share — probing
+    // there forces almost nothing and the budget is burned for no gain.
+    // Cap their share so they fail fast and the run stays well inside the
+    // 60 s wall budget on a slower sandbox. The 40-50 puzzles keep their
+    // full share (one of them needs ~76k).
+    const cells = puzzle.w * puzzle.h;
+    const budget = cells > 3000 ? Math.min(share, 60_000) : share;
+    const grid = solvePuzzle(puzzle, budget);
     // solvePuzzle resets work to 0 at its start, so work now IS this
     // puzzle's total work.
     const used = work;
